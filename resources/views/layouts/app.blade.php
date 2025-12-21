@@ -16,7 +16,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="h-full font-sans antialiased">
+<body class="h-full font-sans antialiased" x-data="{ sidebarOpen: false }">
     <div class="min-h-full">
         <!-- Sidebar para desktop -->
         @include('layouts.sidebar')
@@ -31,11 +31,27 @@
             <main class="flex-1">
                 <div class="py-6">
                     <!-- Page Header -->
-                    @hasSection('header')
+                    @if(View::hasSection('header') || View::hasSection('breadcrumbs') || View::hasSection('header-actions'))
                         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+                            <!-- Breadcrumbs -->
+                            @hasSection('breadcrumbs')
+                                <nav class="flex mb-4" aria-label="Breadcrumb">
+                                    <ol class="flex items-center space-x-2">
+                                        @yield('breadcrumbs')
+                                    </ol>
+                                </nav>
+                            @endif
+
+                            <!-- Header con acciones -->
                             <div class="md:flex md:items-center md:justify-between">
                                 <div class="flex-1 min-w-0">
-                                    @yield('header')
+                                    @hasSection('header')
+                                        @yield('header')
+                                    @else
+                                        <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
+                                            @yield('page-title', 'Dashboard')
+                                        </h2>
+                                    @endif
                                 </div>
                                 @hasSection('header-actions')
                                     <div class="mt-4 flex md:mt-0 md:ml-4">
