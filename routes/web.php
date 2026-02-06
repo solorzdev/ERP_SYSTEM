@@ -112,6 +112,98 @@ Route::middleware('auth')->group(function () {
     });
 
     // ============================================
+    // MÓDULO DE VENTAS
+    // ============================================
+
+    // === CLIENTES ===
+    Route::middleware('permission:ventas.view')->group(function () {
+        Route::get('ventas/clientes', [App\Http\Controllers\ClienteController::class, 'index'])->name('ventas.clientes.index');
+
+        Route::middleware('permission:ventas.create')->group(function () {
+            Route::get('ventas/clientes/create', [App\Http\Controllers\ClienteController::class, 'create'])->name('ventas.clientes.create');
+            Route::post('ventas/clientes', [App\Http\Controllers\ClienteController::class, 'store'])->name('ventas.clientes.store');
+        });
+
+        Route::get('ventas/clientes/{cliente}', [App\Http\Controllers\ClienteController::class, 'show'])->name('ventas.clientes.show');
+
+        Route::middleware('permission:ventas.edit')->group(function () {
+            Route::get('ventas/clientes/{cliente}/edit', [App\Http\Controllers\ClienteController::class, 'edit'])->name('ventas.clientes.edit');
+            Route::put('ventas/clientes/{cliente}', [App\Http\Controllers\ClienteController::class, 'update'])->name('ventas.clientes.update');
+            Route::post('ventas/clientes/{cliente}/cambiar-estado', [App\Http\Controllers\ClienteController::class, 'cambiarEstado'])->name('ventas.clientes.cambiar-estado');
+        });
+
+        Route::middleware('permission:ventas.delete')->group(function () {
+            Route::delete('ventas/clientes/{cliente}', [App\Http\Controllers\ClienteController::class, 'destroy'])->name('ventas.clientes.destroy');
+        });
+    });
+
+    // === COTIZACIONES ===
+    Route::middleware('permission:ventas.view')->group(function () {
+        Route::get('ventas/cotizaciones', [App\Http\Controllers\CotizacionController::class, 'index'])->name('ventas.cotizaciones.index');
+
+        Route::middleware('permission:ventas.create')->group(function () {
+            Route::get('ventas/cotizaciones/create', [App\Http\Controllers\CotizacionController::class, 'create'])->name('ventas.cotizaciones.create');
+            Route::post('ventas/cotizaciones', [App\Http\Controllers\CotizacionController::class, 'store'])->name('ventas.cotizaciones.store');
+        });
+
+        Route::get('ventas/cotizaciones/{cotizacion}', [App\Http\Controllers\CotizacionController::class, 'show'])->name('ventas.cotizaciones.show');
+
+        Route::middleware('permission:ventas.edit')->group(function () {
+            Route::get('ventas/cotizaciones/{cotizacion}/edit', [App\Http\Controllers\CotizacionController::class, 'edit'])->name('ventas.cotizaciones.edit');
+            Route::put('ventas/cotizaciones/{cotizacion}', [App\Http\Controllers\CotizacionController::class, 'update'])->name('ventas.cotizaciones.update');
+            Route::post('ventas/cotizaciones/{cotizacion}/cambiar-estado', [App\Http\Controllers\CotizacionController::class, 'cambiarEstado'])->name('ventas.cotizaciones.cambiar-estado');
+            Route::post('ventas/cotizaciones/{cotizacion}/convertir-orden', [App\Http\Controllers\CotizacionController::class, 'convertirOrden'])->name('ventas.cotizaciones.convertir-orden');
+        });
+
+        Route::middleware('permission:ventas.delete')->group(function () {
+            Route::delete('ventas/cotizaciones/{cotizacion}', [App\Http\Controllers\CotizacionController::class, 'destroy'])->name('ventas.cotizaciones.destroy');
+        });
+    });
+
+    // === ÓRDENES DE VENTA ===
+    Route::middleware('permission:ventas.view')->group(function () {
+        Route::get('ventas/ordenes', [App\Http\Controllers\OrdenVentaController::class, 'index'])->name('ventas.ordenes.index');
+
+        Route::middleware('permission:ventas.create')->group(function () {
+            Route::get('ventas/ordenes/create', [App\Http\Controllers\OrdenVentaController::class, 'create'])->name('ventas.ordenes.create');
+            Route::post('ventas/ordenes', [App\Http\Controllers\OrdenVentaController::class, 'store'])->name('ventas.ordenes.store');
+        });
+
+        Route::get('ventas/ordenes/{orden}', [App\Http\Controllers\OrdenVentaController::class, 'show'])->name('ventas.ordenes.show');
+
+        Route::middleware('permission:ventas.edit')->group(function () {
+            Route::get('ventas/ordenes/{orden}/edit', [App\Http\Controllers\OrdenVentaController::class, 'edit'])->name('ventas.ordenes.edit');
+            Route::put('ventas/ordenes/{orden}', [App\Http\Controllers\OrdenVentaController::class, 'update'])->name('ventas.ordenes.update');
+            Route::post('ventas/ordenes/{orden}/confirmar', [App\Http\Controllers\OrdenVentaController::class, 'confirmar'])->name('ventas.ordenes.confirmar');
+            Route::post('ventas/ordenes/{orden}/cambiar-estado', [App\Http\Controllers\OrdenVentaController::class, 'cambiarEstado'])->name('ventas.ordenes.cambiar-estado');
+            Route::post('ventas/ordenes/{orden}/registrar-pago', [App\Http\Controllers\OrdenVentaController::class, 'registrarPago'])->name('ventas.ordenes.registrar-pago');
+        });
+
+        Route::middleware('permission:ventas.delete')->group(function () {
+            Route::delete('ventas/ordenes/{orden}', [App\Http\Controllers\OrdenVentaController::class, 'destroy'])->name('ventas.ordenes.destroy');
+        });
+    });
+
+    // === FACTURAS (Placeholder) ===
+    Route::middleware('permission:ventas.view')->group(function () {
+        Route::get('ventas/facturas', function () {
+            return view('ventas.facturas.index');
+        })->name('ventas.facturas.index');
+    });
+
+    // === EQUIPOS DE VENTAS (Placeholder) ===
+    Route::middleware('permission:ventas.view')->group(function () {
+        Route::get('ventas/equipos', function () {
+            return view('ventas.equipos.index');
+        })->name('ventas.equipos.index');
+    });
+
+    // === REPORTES ===
+    Route::middleware('permission:reportes.view')->group(function () {
+        Route::get('reportes', [App\Http\Controllers\ReporteController::class, 'index'])->name('reportes.index');
+    });
+
+    // ============================================
     // MÓDULO DE RRHH (Placeholder)
     // ============================================
     Route::middleware('permission:rrhh.view')->group(function () {
